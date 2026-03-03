@@ -40,6 +40,20 @@ export default function ResultCard({ user: initialUser, currentUserId }) {
     }
   };
 
+  let connectionText;
+
+  switch (user.connectionStatus) {
+    case "accepted":
+      connectionText = "✓ Connected";
+      break;
+    case "pending":
+      connectionText = "Pending";
+      break;
+    default:
+      connectionText = "Connect";
+      break;
+  }
+
   return (
     <div className="p-6 bg-linear-to-r from-slate-700 to-slate-600 border border-slate-600 hover:border-blue-500 transition-all duration-200 rounded-lg">
       <div className="flex flex-col lg:flex-row items-start justify-between gap-6">
@@ -104,11 +118,7 @@ export default function ResultCard({ user: initialUser, currentUserId }) {
                 "opacity-70 cursor-not-allowed",
             )}
           >
-            {user.connectionStatus === "accepted"
-              ? "✓ Connected"
-              : user.connectionStatus === "pending"
-                ? "Pending"
-                : "Connect"}
+            {connectionText}
           </Button>
         </div>
       </div>
